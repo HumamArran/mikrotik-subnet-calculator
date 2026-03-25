@@ -1,0 +1,576 @@
+<div class="entry-content is-layout-constrained">
+			
+    <div id="sc-widget" dir="rtl">
+      <div class="sc-inner">
+
+        <div class="sc-header">
+          <p>أداة مميزة لتقسيم ايبيهات الشبكة - مسار الميكروتيك</p>
+          <h2>مسار الميكروتيك | حاسبة الشبكات الفرعية</h2>
+          <p>أداة متقدمة لتحليل شبكات IPv4 لمهندسي الميكروتيك</p>
+        </div>
+
+        <!-- قسم الإدخال -->
+        <div class="sc-card">
+          <div class="sc-row">
+            <div class="sc-field">
+              <label for="sc-ip">عنوان IP</label>
+              <div class="sc-inp-wrap">
+                <input type="text" id="sc-ip" class="sc-input" placeholder="مثال: 192.168.1.10" value="192.168.1.10" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="sc-field sc-field-sm">
+              <label for="sc-mask">قناع الشبكة</label>
+              <div class="sc-inp-wrap">
+                <span class="sc-sep">/</span>
+                <select id="sc-mask" class="sc-input"><option value="32">32 (255.255.255.255) — ١ عنوان</option><option value="31">31 (255.255.255.254) — ٢ عنوان</option><option value="30">30 (255.255.255.252) — ٢ عنوان</option><option value="29">29 (255.255.255.248) — ٦ عنوان</option><option value="28">28 (255.255.255.240) — ١٤ عنوان</option><option value="27">27 (255.255.255.224) — ٣٠ عنوان</option><option value="26">26 (255.255.255.192) — ٦٢ عنوان</option><option value="25">25 (255.255.255.128) — ١٢٦ عنوان</option><option value="24">24 (255.255.255.0) — ٢٥٤ عنوان</option><option value="23">23 (255.255.254.0) — ٥١٠ عنوان</option><option value="22">22 (255.255.252.0) — ١٬٠٢٢ عنوان</option><option value="21">21 (255.255.248.0) — ٢٬٠٤٦ عنوان</option><option value="20">20 (255.255.240.0) — ٤٬٠٩٤ عنوان</option><option value="19">19 (255.255.224.0) — ٨٬١٩٠ عنوان</option><option value="18">18 (255.255.192.0) — ١٦٬٣٨٢ عنوان</option><option value="17">17 (255.255.128.0) — ٣٢٬٧٦٦ عنوان</option><option value="16">16 (255.255.0.0) — ٦٥٬٥٣٤ عنوان</option><option value="15">15 (255.254.0.0) — ١٣١٬٠٧٠ عنوان</option><option value="14">14 (255.252.0.0) — ٢٦٢٬١٤٢ عنوان</option><option value="13">13 (255.248.0.0) — ٥٢٤٬٢٨٦ عنوان</option><option value="12">12 (255.240.0.0) — ١٬٠٤٨٬٥٧٤ عنوان</option><option value="11">11 (255.224.0.0) — ٢٬٠٩٧٬١٥٠ عنوان</option><option value="10">10 (255.192.0.0) — ٤٬١٩٤٬٣٠٢ عنوان</option><option value="9">9 (255.128.0.0) — ٨٬٣٨٨٬٦٠٦ عنوان</option><option value="8">8 (255.0.0.0) — ١٦٬٧٧٧٬٢١٤ عنوان</option><option value="7">7 (254.0.0.0) — ٣٣٬٥٥٤٬٤٣٠ عنوان</option><option value="6">6 (252.0.0.0) — ٦٧٬١٠٨٬٨٦٢ عنوان</option><option value="5">5 (248.0.0.0) — ١٣٤٬٢١٧٬٧٢٦ عنوان</option><option value="4">4 (240.0.0.0) — ٢٦٨٬٤٣٥٬٤٥٤ عنوان</option><option value="3">3 (224.0.0.0) — ٥٣٦٬٨٧٠٬٩١٠ عنوان</option><option value="2">2 (192.0.0.0) — ١٬٠٧٣٬٧٤١٬٨٢٢ عنوان</option><option value="1">1 (128.0.0.0) — ٢٬١٤٧٬٤٨٣٬٦٤٦ عنوان</option></select>
+              </div>
+            </div>
+            <button type="button" id="sc-calc-btn" class="sc-btn">احسب</button>
+          </div>
+          <div class="sc-err" id="sc-err" style="display: none;">
+            صيغة عنوان IP غير صحيحة. الرجاء استخدام IPv4 (مثال: 192.168.1.10).
+          </div>
+        </div>
+
+        <!-- قسم النتائج -->
+        <div class="sc-card" id="sc-results" style="display: block;">
+          <div class="sc-tabs">
+            <div class="sc-tab active" data-tab="details">تفاصيل الشبكة</div>
+            <div class="sc-tab" data-tab="subnets">الشبكات الفرعية</div>
+          </div>
+
+          <!-- تبويب التفاصيل -->
+          <div id="sc-pane-details" class="sc-pane active">
+            <div class="sc-grid">
+              <div class="sc-item"><div class="sc-lbl">عنوان IP</div><div class="sc-val" id="sc-r-ip">10.0.0.2</div><div class="sc-sub" id="sc-r-ip-b">00001010.00000000.00000000.00000010</div></div>
+              <div class="sc-item"><div class="sc-lbl">عنوان الشبكة</div><div class="sc-val" id="sc-r-net">10.0.0.0</div><div class="sc-sub" id="sc-r-net-b">00001010.00000000.00000000.00000000</div></div>
+              <div class="sc-item"><div class="sc-lbl">نطاق العناوين القابلة للاستخدام</div><div class="sc-val" id="sc-r-range">10.0.0.1 — 10.0.1.254</div></div>
+              <div class="sc-item"><div class="sc-lbl">عنوان البث (Broadcast)</div><div class="sc-val" id="sc-r-bc">10.0.1.255</div><div class="sc-sub" id="sc-r-bc-b">00001010.00000000.00000001.11111111</div></div>
+              <div class="sc-item"><div class="sc-lbl">قناع الشبكة</div><div class="sc-val" id="sc-r-mask">255.255.254.0</div><div class="sc-sub" id="sc-r-mask-b">11111111.11111111.11111110.00000000</div></div>
+              <div class="sc-item"><div class="sc-lbl">القناع العكسي (Wildcard)</div><div class="sc-val" id="sc-r-wld">0.0.1.255</div><div class="sc-sub" id="sc-r-wld-b">00000000.00000000.00000001.11111111</div></div>
+              <div class="sc-item"><div class="sc-lbl">إجمالي العناوين</div><div class="sc-val" id="sc-r-tot">٥١٢</div></div>
+              <div class="sc-item"><div class="sc-lbl">العناوين القابلة للاستخدام</div><div class="sc-val" id="sc-r-use">٥١٠</div></div>
+              <div class="sc-item"><div class="sc-lbl">فئة IP ونوعه</div><div class="sc-val"><span id="sc-r-cls">Class A</span><span id="sc-r-type" class="sc-badge pvt">خاص</span></div></div>
+              <div class="sc-item"><div class="sc-lbl">صيغة CIDR</div><div class="sc-val" id="sc-r-cidr">10.0.0.2/23</div></div>
+            </div>
+          </div>
+
+          <!-- تبويب الشبكات الفرعية -->
+          <div id="sc-pane-subnets" class="sc-pane" style="overflow-x:auto">
+            <p style="color:var(--sc-muted);font-size:.9rem;margin-bottom:1rem">
+              عرض الشبكات الفرعية الممكنة عند تقسيم الشبكة الحالية:
+            </p>
+            <div class="sc-divide-row">
+              <label for="sc-divide" style="font-size:.9rem;color:var(--sc-muted)">تقسيم الشبكة إلى:</label>
+              <select id="sc-divide"><option value="24">/24 (٢٥٤ عنوان)</option><option value="25">/25 (١٢٦ عنوان)</option><option value="26">/26 (٦٢ عنوان)</option><option value="27">/27 (٣٠ عنوان)</option><option value="28">/28 (١٤ عنوان)</option><option value="29">/29 (٦ عنوان)</option><option value="30">/30 (٢ عنوان)</option><option value="31">/31 (٢ عنوان)</option><option value="32">/32 (١ عنوان)</option></select>
+              <button type="button" id="sc-gen-btn" class="sc-btn-sm">عرض النتائج</button>
+            </div>
+            <div id="sc-tbl">\(able<thead>\n<tr><th>#</th><th>عنوان الشبكة</th><th>النطاق القابل للاستخدام</th><th>عنوان البث</th></tr>\n</thead><tbody>\n<tr><td style=\"color:var(--sc-muted)\">1</td><td class=\"ltr\"><strong>10.0.0.0/24</strong></td><td class=\"ltr\">10.0.0.1 — 10.0.0.254</td><td class=\"ltr\">10.0.0.255</td></tr>\n<tr><td style=\"color:var(--sc-muted)\">2</td><td class=\"ltr\"><strong>10.0.1.0/24</strong></td><td class=\"ltr\">10.0.1.1 — 10.0.1.254</td><td class=\"ltr\">10.0.1.255</td></tr>\n</tbody>\n</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <style>
+      :root {
+        --sc-bg: #f8fafc;
+        --sc-card: #ffffff;
+        --sc-border: #e2e8f0;
+        --sc-primary: #10b981;
+        --sc-primary-dark: #059669;
+        --sc-text: #1e293b;
+        --sc-muted: #64748b;
+        --sc-danger: #ef4444;
+        --sc-radius: 1rem;
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      #sc-widget {
+        font-family: system-ui, -apple-system, 'Segoe UI', 'Tahoma', 'Roboto', sans-serif;
+        direction: rtl;
+        background: var(--sc-bg);
+        border-radius: var(--sc-radius);
+        padding: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      
+      .sc-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      
+      .sc-header h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--sc-text);
+        margin-bottom: 0.25rem;
+      }
+      
+      .sc-header p {
+        color: var(--sc-muted);
+        font-size: 0.875rem;
+      }
+      
+      .sc-card {
+        background: var(--sc-card);
+        border-radius: var(--sc-radius);
+        border: 1px solid var(--sc-border);
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      
+      .sc-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: flex-end;
+      }
+      
+      .sc-field {
+        flex: 2;
+        min-width: 180px;
+      }
+      
+      .sc-field-sm {
+        flex: 1;
+        min-width: 140px;
+      }
+      
+      .sc-field label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--sc-muted);
+        margin-bottom: 0.25rem;
+      }
+      
+      .sc-inp-wrap {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        border: 1px solid var(--sc-border);
+        border-radius: 0.75rem;
+        transition: all 0.2s;
+      }
+      
+      .sc-inp-wrap:focus-within {
+        border-color: var(--sc-primary);
+        box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+      }
+      
+      .sc-input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: none;
+        background: transparent;
+        font-size: 0.95rem;
+        color: var(--sc-text);
+        outline: none;
+        font-family: monospace;
+      }
+      
+      .sc-sep {
+        padding-right: 0.75rem;
+        font-weight: 700;
+        color: var(--sc-muted);
+      }
+      
+      select.sc-input {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: left 0.75rem center;
+        background-size: 1rem;
+      }
+      
+      .sc-btn {
+        background: var(--sc-primary);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.75rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s;
+        height: 48px;
+      }
+      
+      .sc-btn:hover {
+        background: var(--sc-primary-dark);
+      }
+      
+      .sc-err {
+        background: #fee2e2;
+        color: var(--sc-danger);
+        padding: 0.75rem;
+        border-radius: 0.75rem;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+      }
+      
+      .sc-tabs {
+        display: flex;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--sc-border);
+        margin-bottom: 1.5rem;
+      }
+      
+      .sc-tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--sc-muted);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+      }
+      
+      .sc-tab.active {
+        color: var(--sc-primary);
+        border-bottom-color: var(--sc-primary);
+      }
+      
+      .sc-pane {
+        display: none;
+      }
+      
+      .sc-pane.active {
+        display: block;
+      }
+      
+      .sc-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.25rem;
+      }
+      
+      .sc-item {
+        background: var(--sc-bg);
+        padding: 0.75rem 1rem;
+        border-radius: 0.75rem;
+      }
+      
+      .sc-lbl {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: var(--sc-muted);
+        letter-spacing: 0.5px;
+        margin-bottom: 0.25rem;
+      }
+      
+      .sc-val {
+        font-weight: 700;
+        color: var(--sc-text);
+        font-family: monospace;
+        font-size: 1rem;
+        direction: ltr;
+        text-align: left;
+      }
+      
+      .sc-sub {
+        font-family: monospace;
+        font-size: 0.7rem;
+        color: var(--sc-muted);
+        margin-top: 0.25rem;
+        direction: ltr;
+        text-align: left;
+        word-break: break-all;
+      }
+      
+      .sc-badge {
+        display: inline-block;
+        background: #e2e8f0;
+        padding: 0.2rem 0.5rem;
+        border-radius: 2rem;
+        font-size: 0.7rem;
+        margin-right: 0.5rem;
+      }
+      
+      .sc-badge.pvt {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      
+      .sc-badge.pub {
+        background: #dcfce7;
+        color: #166534;
+      }
+      
+      .sc-divide-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
+      }
+      
+      .sc-btn-sm {
+        background: var(--sc-primary);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+      
+      th, td {
+        padding: 0.75rem;
+        text-align: right;
+        border-bottom: 1px solid var(--sc-border);
+      }
+      
+      th {
+        color: var(--sc-muted);
+        font-weight: 600;
+      }
+      
+      .ltr {
+        direction: ltr;
+        text-align: left;
+        font-family: monospace;
+      }
+      
+      @media (max-width: 640px) {
+        #sc-widget {
+          padding: 1rem;
+        }
+        .sc-card {
+          padding: 1rem;
+        }
+        .sc-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    
+    <script>
+      (function() {
+        // DOM elements
+        const ipInput = document.getElementById('sc-ip');
+        const maskSelect = document.getElementById('sc-mask');
+        const calcBtn = document.getElementById('sc-calc-btn');
+        const errDiv = document.getElementById('sc-err');
+        
+        // Result elements
+        const rIp = document.getElementById('sc-r-ip');
+        const rIpBin = document.getElementById('sc-r-ip-b');
+        const rNet = document.getElementById('sc-r-net');
+        const rNetBin = document.getElementById('sc-r-net-b');
+        const rRange = document.getElementById('sc-r-range');
+        const rBc = document.getElementById('sc-r-bc');
+        const rBcBin = document.getElementById('sc-r-bc-b');
+        const rMask = document.getElementById('sc-r-mask');
+        const rMaskBin = document.getElementById('sc-r-mask-b');
+        const rWld = document.getElementById('sc-r-wld');
+        const rWldBin = document.getElementById('sc-r-wld-b');
+        const rTot = document.getElementById('sc-r-tot');
+        const rUse = document.getElementById('sc-r-use');
+        const rCls = document.getElementById('sc-r-cls');
+        const rType = document.getElementById('sc-r-type');
+        const rCidr = document.getElementById('sc-r-cidr');
+        
+        // Subnet tab elements
+        const divideSelect = document.getElementById('sc-divide');
+        const genBtn = document.getElementById('sc-gen-btn');
+        const tblContainer = document.getElementById('sc-tbl');
+        
+        // Tabs
+        const tabs = document.querySelectorAll('.sc-tab');
+        const panes = {
+          details: document.getElementById('sc-pane-details'),
+          subnets: document.getElementById('sc-pane-subnets')
+        };
+        
+        let currentIp = '192.168.1.10';
+        let currentMaskBits = 24;
+        
+        // Helper: ip to number
+        function ipToLong(ip) {
+          const parts = ip.split('.');
+          if (parts.length !== 4) return null;
+          const nums = parts.map(p => parseInt(p, 10));
+          if (nums.some(isNaN) || nums.some(n => n < 0 || n > 255)) return null;
+          return ((nums[0] << 24) >>> 0) + (nums[1] << 16) + (nums[2] << 8) + nums[3];
+        }
+        
+        function longToIp(long) {
+          return `${(long >>> 24) & 255}.${(long >>> 16) & 255}.${(long >>> 8) & 255}.${long & 255}`;
+        }
+        
+        function toBinary(ipLong) {
+          return ((ipLong >>> 24) & 255).toString(2).padStart(8,'0') + '.' +
+                 ((ipLong >>> 16) & 255).toString(2).padStart(8,'0') + '.' +
+                 ((ipLong >>> 8) & 255).toString(2).padStart(8,'0') + '.' +
+                 (ipLong & 255).toString(2).padStart(8,'0');
+        }
+        
+        function formatNumberArabic(num) {
+          return num.toLocaleString('ar-EG');
+        }
+        
+        function getIpClass(ipLong) {
+          const first = (ipLong >>> 24) & 255;
+          if (first >= 1 && first <= 126) return 'Class A';
+          if (first >= 128 && first <= 191) return 'Class B';
+          if (first >= 192 && first <= 223) return 'Class C';
+          if (first >= 224 && first <= 239) return 'Class D (Multicast)';
+          return 'Class E (Experimental)';
+        }
+        
+        function isPrivate(ipLong) {
+          const first = (ipLong >>> 24) & 255;
+          const second = (ipLong >>> 16) & 255;
+          if (first === 10) return true;
+          if (first === 172 && second >= 16 && second <= 31) return true;
+          if (first === 192 && second === 168) return true;
+          if (first === 169 && second === 254) return true;
+          return false;
+        }
+        
+        function updateResults() {
+          const ipLong = ipToLong(currentIp);
+          if (ipLong === null) {
+            errDiv.style.display = 'block';
+            return;
+          }
+          errDiv.style.display = 'none';
+          
+          const maskLong = (~((1 << (32 - currentMaskBits)) - 1)) >>> 0;
+          const wildcardLong = (~maskLong) >>> 0;
+          const netLong = (ipLong & maskLong) >>> 0;
+          const bcLong = (netLong | wildcardLong) >>> 0;
+          const total = (1 << (32 - currentMaskBits));
+          const usable = total > 2 ? total - 2 : (total === 1 ? 1 : 2);
+          
+          // Update UI
+          rIp.innerText = currentIp;
+          rIpBin.innerText = toBinary(ipLong);
+          rNet.innerText = longToIp(netLong);
+          rNetBin.innerText = toBinary(netLong);
+          rBc.innerText = longToIp(bcLong);
+          rBcBin.innerText = toBinary(bcLong);
+          rMask.innerText = longToIp(maskLong);
+          rMaskBin.innerText = toBinary(maskLong);
+          rWld.innerText = longToIp(wildcardLong);
+          rWldBin.innerText = toBinary(wildcardLong);
+          rTot.innerText = formatNumberArabic(total);
+          rUse.innerText = formatNumberArabic(usable);
+          
+          const firstHost = netLong + 1;
+          const lastHost = bcLong - 1;
+          if (usable > 0) {
+            if (total === 1) rRange.innerText = longToIp(netLong);
+            else if (total === 2) rRange.innerText = `${longToIp(netLong)} — ${longToIp(bcLong)}`;
+            else rRange.innerText = `${longToIp(firstHost)} — ${longToIp(lastHost)}`;
+          } else {
+            rRange.innerText = '-';
+          }
+          
+          rCls.innerText = getIpClass(ipLong);
+          const priv = isPrivate(ipLong);
+          rType.innerText = priv ? 'خاص' : 'عام';
+          rType.className = `sc-badge ${priv ? 'pvt' : 'pub'}`;
+          rCidr.innerText = `${currentIp}/${currentMaskBits}`;
+          
+          // Generate initial subnets table if on subnets tab?
+          generateSubnets();
+        }
+        
+        function generateSubnets() {
+          const targetBits = parseInt(divideSelect.value, 10);
+          if (targetBits <= currentMaskBits) {
+            tblContainer.innerHTML = '<p style="color:var(--sc-muted);padding:1rem;text-align:center">القناع المحدد أكبر من أو يساوي قناع الشبكة الحالي. لا يمكن التقسيم.</p>';
+            return;
+          }
+          
+          const ipLong = ipToLong(currentIp);
+          if (ipLong === null) return;
+          const maskLong = (~((1 << (32 - currentMaskBits)) - 1)) >>> 0;
+          const netLong = (ipLong & maskLong) >>> 0;
+          const hostBits = 32 - currentMaskBits;
+          const subnetsCount = 1 << (targetBits - currentMaskBits);
+          const subnetSize = 1 << (32 - targetBits);
+          
+          let html = '<table><thead><tr><th>#</th><th>عنوان الشبكة</th><th>النطاق القابل للاستخدام</th><th>عنوان البث</th></tr></thead><tbody>';
+          for (let i = 0; i < subnetsCount && i < 500; i++) {
+            const subnetNet = netLong + (i * subnetSize);
+            const subnetBc = subnetNet + subnetSize - 1;
+            const firstHost = subnetNet + 1;
+            const lastHost = subnetBc - 1;
+            let rangeText = '';
+            if (subnetSize === 1) rangeText = longToIp(subnetNet);
+            else if (subnetSize === 2) rangeText = `${longToIp(subnetNet)} — ${longToIp(subnetBc)}`;
+            else rangeText = `${longToIp(firstHost)} — ${longToIp(lastHost)}`;
+            html += `<tr>
+              <td style="color:var(--sc-muted)">${i+1}</td>
+              <td class="ltr"><strong>${longToIp(subnetNet)}/${targetBits}</strong></td>
+              <td class="ltr">${rangeText}</td>
+              <td class="ltr">${longToIp(subnetBc)}</td>
+            </tr>`;
+          }
+          html += '</tbody></table>';
+          tblContainer.innerHTML = html;
+        }
+        
+        function handleCalculate() {
+          let ip = ipInput.value.trim();
+          if (!ip) return;
+          currentIp = ip;
+          currentMaskBits = parseInt(maskSelect.value, 10);
+          updateResults();
+        }
+        
+        // Event listeners
+        calcBtn.addEventListener('click', handleCalculate);
+        genBtn.addEventListener('click', generateSubnets);
+        maskSelect.addEventListener('change', () => {
+          currentMaskBits = parseInt(maskSelect.value, 10);
+          updateResults();
+        });
+        
+        ipInput.addEventListener('keypress', (e) => {
+          if (e.key === 'Enter') handleCalculate();
+        });
+        
+        // Tabs
+        tabs.forEach(tab => {
+          tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            Object.keys(panes).forEach(p => panes[p].classList.remove('active'));
+            if (target === 'details') panes.details.classList.add('active');
+            else if (target === 'subnets') {
+              panes.subnets.classList.add('active');
+              generateSubnets();
+            }
+          });
+        });
+        
+        // Initial update
+        handleCalculate();
+      })();
+    </script>
+
+<p></p>
+		</div>
